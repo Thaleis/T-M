@@ -1,0 +1,1018 @@
+/* ==========================================================================
+   THALES & MICHELLE — TELA INICIAL
+   Paleta: Verde Esmeralda e Azul Petróleo como base de elegância; 
+   Laranja, Rosa Orquídea e Coral para romance, botões e destaques.
+   ========================================================================== */
+
+/* ---------- 1. Variáveis de design (tokens) ---------- */
+:root {
+  /* Cores */
+  --verde-esmeralda: #0b0b0b;  /* Usada para títulos principais e monogramas */
+  --azul-petroleo: #5F9EA0;    /* Usada para fundos de destaque e subtítulos */
+  --laranja-tangerina: #FF8C00;/* Botões de ação, ícones e ampersand (&) */
+  --rosa-orquidea: #C71585;    /* Hover de links, caixa PIX e toques românticos */
+  --branco-limpo: #FFFFFF;     /* fundo principal, tom de convite */
+  --fundo-cartao: #FAFAFA;     /* fundo de cartões */
+  --tinta: #2a3333;            /* texto principal (não é preto puro) */
+  --tinta-suave: #556666;      /* texto secundário */
+  --branco: #ffffff;
+  --amarelo-ouro: #FFD700;     /* focos de teclado e ornamentos */
+  --rosa-coral: #FF7F50;       /* fundos suaves e detalhes florais */
+
+  /* Tipografia */
+  --fonte-titulo: "Cormorant Garamond", serif;
+  --fonte-texto: "Jost", sans-serif;
+
+  /* Espaçamento e layout */
+  --largura-max: 1180px;
+  --raio: 2px;
+  --sombra: 0 20px 45px -25px rgba(42, 51, 51, 0.35);
+
+  /* Transições */
+  --transicao-rapida: 200ms ease;
+  --transicao-suave: 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 2. Reset básico ---------- */
+*,
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  background-color: var(--branco-limpo);
+  color: var(--tinta);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Foco visível para navegação por teclado */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--amarelo-ouro);
+  outline-offset: 3px;
+}
+
+/* ---------- 3. Utilidades ---------- */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--verde-esmeralda);
+  color: var(--branco);
+  padding: 0.8rem 1.2rem;
+  z-index: 1000;
+  border-radius: var(--raio);
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Elementos com a classe .reveal começam invisíveis e "sobem" suavemente
+   quando entram na tela — controlado via IntersectionObserver no JS */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--transicao-suave), transform var(--transicao-suave);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- 4. Cabeçalho / navegação ---------- */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  padding: 1.4rem 0;
+  transition: background-color var(--transicao-rapida), box-shadow var(--transicao-rapida), padding var(--transicao-rapida);
+}
+
+.header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px -18px rgba(42, 51, 51, 0.15);
+  padding: 0.9rem 0;
+}
+
+.header__inner {
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand__monogram {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--verde-esmeralda);
+  letter-spacing: 0.04em;
+}
+
+.brand__amp {
+  color: var(--laranja-tangerina);
+  font-style: italic;
+  margin-inline: 0.15em;
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+}
+
+.nav__list a {
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  color: var(--tinta-suave);
+  padding-block: 0.3rem;
+  border-bottom: 1px solid transparent;
+  transition: color var(--transicao-rapida), border-color var(--transicao-rapida);
+}
+
+.nav__list a:hover {
+  color: var(--rosa-orquidea);
+  border-color: var(--rosa-orquidea);
+}
+
+.nav__cta {
+  padding: 0.55rem 1.1rem !important;
+  background-color: var(--laranja-tangerina);
+  color: var(--branco) !important;
+  border-radius: var(--raio);
+}
+
+.nav__cta:hover {
+  background-color: var(--rosa-orquidea);
+  border-color: transparent !important;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 24px;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  background-color: var(--verde-esmeralda);
+  transition: transform var(--transicao-rapida), opacity var(--transicao-rapida);
+}
+
+.menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- 5. Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 7rem 1.5rem 4rem;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+}
+
+.hero__eyebrow {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  color: var(--azul-petroleo);
+  margin-bottom: 1.4rem;
+}
+
+.hero__names {
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  color: var(--verde-esmeralda);
+  line-height: 1.1;
+}
+
+.hero__amp {
+  color: var(--laranja-tangerina);
+  margin-inline: 0.25em;
+  font-size: 0.85em;
+}
+
+.hero__date {
+  margin-top: 1.3rem;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--tinta-suave);
+}
+
+.hero__message {
+  margin-top: 1.6rem;
+  font-size: 1.05rem;
+  color: var(--tinta-suave);
+  max-width: 46ch;
+  margin-inline: auto;
+}
+
+.hero__scroll {
+  margin-top: 3rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--azul-petroleo);
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 34px;
+  background-color: var(--rosa-orquidea);
+  animation: linha-pulsante 2.4s ease-in-out infinite;
+}
+
+/* Ornamentos de ramo nas laterais do hero */
+.hero__ornament {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(90px, 12vw, 180px);
+  opacity: 0.9;
+  z-index: 1;
+}
+
+.hero__ornament--left {
+  left: clamp(-30px, 1vw, 10px);
+}
+
+.hero__ornament--right {
+  right: clamp(-30px, 1vw, 10px);
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.ornament__stem {
+  stroke: var(--verde-esmeralda);
+  stroke-width: 1.4;
+  fill: none;
+}
+
+.ornament__leaf path {
+  fill: var(--laranja-tangerina);
+  opacity: 0.85;
+}
+
+.ornament__leaf--sm path {
+  fill: var(--rosa-coral);
+  opacity: 0.65;
+}
+
+/* ---------- 6. Contagem regressiva ---------- */
+.countdown {
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  background-color: var(--rosa-orquidea);
+  color: var(--branco-limpo);
+}
+
+.countdown__label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  opacity: 0.85;
+  margin-bottom: 1.6rem;
+}
+
+.countdown__grid {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1.2rem, 4vw, 3.5rem);
+  flex-wrap: wrap;
+}
+
+.countdown__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 64px;
+}
+
+.countdown__number {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown__unit {
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  opacity: 0.8;
+}
+
+/* ---------- 7. Seção de links principais (botões) ---------- */
+.cta {
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  padding: 6rem 1.5rem;
+  text-align: center;
+}
+
+.cta__eyebrow {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--azul-petroleo);
+  margin-bottom: 0.9rem;
+}
+
+.cta__title {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  color: var(--verde-esmeralda);
+  margin-bottom: 3.5rem;
+}
+
+.cta__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background-color: rgba(46, 139, 87, 0.12);
+  border: 1px solid rgba(46, 139, 87, 0.12);
+  text-align: left;
+}
+
+.cta__card {
+  background-color: var(--fundo-cartao);
+  padding: 2.6rem 1.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  transition: background-color var(--transicao-rapida), transform var(--transicao-suave);
+}
+
+.cta__card:nth-child(even) {
+  transform: translateY(1.6rem);
+}
+
+.cta__card:hover {
+  background-color: var(--branco);
+  transform: translateY(-4px);
+}
+
+.cta__card:nth-child(even):hover {
+  transform: translateY(calc(1.6rem - 4px));
+}
+
+.cta__icon {
+  width: 30px;
+  height: 30px;
+  color: var(--amarelo-ouro);
+  transition: color var(--transicao-rapida);
+}
+
+.cta__icon svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  fill: currentColor;
+}
+
+.cta__card:hover .cta__icon {
+  color: var(--rosa-orquidea);
+}
+
+.cta__card-title {
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--verde-esmeralda);
+}
+
+.cta__card-text {
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+  flex-grow: 1;
+}
+
+.cta__card-link {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--rosa-orquidea);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ---------- 8. Rodapé ---------- */
+.footer {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  border-top: 1px solid rgba(46, 139, 87, 0.18);
+}
+
+.footer__monogram {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--verde-esmeralda);
+}
+
+.footer__tagline {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.footer__copy {
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--tinta-suave);
+  opacity: 0.75;
+}
+
+/* ---------- 9. Animações ---------- */
+@keyframes linha-pulsante {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ---------- 10. Menu mobile (overlay em tela cheia) ---------- */
+@media (max-width: 860px) {
+  .nav {
+    position: fixed;
+    inset: 0;
+    background-color: var(--branco-limpo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transicao-rapida);
+  }
+
+  .nav.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .nav__list a {
+    font-size: 1.15rem;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .cta__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cta__card:nth-child(even) {
+    transform: none;
+  }
+
+  .cta__card:nth-child(even):hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__ornament {
+    display: none;
+  }
+
+  .cta__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown__grid {
+    gap: 1.6rem;
+  }
+}
+
+/* ---------- 11. Acessibilidade: respeita preferência por menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero__scroll-line {
+    animation: none;
+  }
+
+  .cta__card,
+  .cta__card:nth-child(even) {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ---------- 12. Nav: link da página atual ---------- */
+.nav__list a[aria-current="page"] {
+  color: var(--azul-petroleo);
+  border-color: var(--rosa-orquidea);
+}
+
+/* ---------- 13. Cabeçalho de página interna (sub-páginas) ---------- */
+.page-hero {
+  position: relative;
+  padding: 9rem 1.5rem 4rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.page-hero__ornament {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(70px, 10vw, 110px);
+  opacity: 0.85;
+}
+
+.page-hero__eyebrow {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--azul-petroleo);
+  margin-bottom: 0.9rem;
+}
+
+.page-hero__title {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  color: var(--verde-esmeralda);
+}
+
+.page-hero__text {
+  margin-top: 1.1rem;
+  color: var(--tinta-suave);
+  max-width: 52ch;
+  margin-inline: auto;
+}
+
+/* ---------- 14. Seções internas genéricas ---------- */
+.section {
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  padding: 3rem 1.5rem 6rem;
+}
+
+.section__title {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  color: var(--verde-esmeralda);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* ---------- 15. Confirmar presença: formulário ---------- */
+.rsvp {
+  max-width: 560px;
+  margin-inline: auto;
+  background-color: var(--fundo-cartao);
+  border: 1px solid rgba(95, 158, 160, 0.18);
+  border-radius: var(--raio);
+  padding: clamp(1.6rem, 4vw, 3rem);
+}
+
+.rsvp__field {
+  margin-bottom: 1.5rem;
+}
+
+.rsvp__field label {
+  display: block;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--verde-esmeralda);
+  margin-bottom: 0.5rem;
+}
+
+.rsvp__field input[type="text"],
+.rsvp__field input[type="tel"],
+.rsvp__field input[type="number"],
+.rsvp__field textarea {
+  width: 100%;
+  font-family: var(--fonte-texto);
+  font-size: 0.95rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(95, 158, 160, 0.3);
+  border-radius: var(--raio);
+  background-color: var(--branco);
+  color: var(--tinta);
+}
+
+.rsvp__field input:focus-visible,
+.rsvp__field textarea:focus-visible {
+  outline: 2px solid var(--amarelo-ouro);
+  outline-offset: 1px;
+}
+
+.rsvp__radios {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.rsvp__radios label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--tinta);
+}
+
+.rsvp__hint {
+  font-size: 0.78rem;
+  color: var(--tinta-suave);
+  margin-top: 0.4rem;
+}
+
+.rsvp__submit {
+  width: 100%;
+  padding: 0.9rem;
+  background-color: var(--laranja-tangerina);
+  color: var(--branco);
+  border-radius: var(--raio);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background-color var(--transicao-rapida);
+}
+
+.rsvp__submit:hover {
+  background-color: var(--rosa-orquidea);
+}
+
+.rsvp__sucesso {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.rsvp__sucesso h3 {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--verde-esmeralda);
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- 16. Local & horário ---------- */
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.info-card {
+  background-color: var(--fundo-cartao);
+  border: 1px solid rgba(95, 158, 160, 0.18);
+  border-radius: var(--raio);
+  padding: 2rem;
+}
+
+.info-card__label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--rosa-orquidea);
+  margin-bottom: 0.6rem;
+}
+
+.info-card__title {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  color: var(--verde-esmeralda);
+  margin-bottom: 0.8rem;
+}
+
+.info-card__linha {
+  font-size: 0.92rem;
+  color: var(--tinta-suave);
+  margin-bottom: 0.3rem;
+}
+
+.schedule {
+  max-width: 480px;
+  margin: 0 auto 4rem;
+}
+
+.schedule__item {
+  display: flex;
+  gap: 1.4rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(95, 158, 160, 0.15);
+}
+
+.schedule__item:last-child {
+  border-bottom: none;
+}
+
+.schedule__hora {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  color: var(--laranja-tangerina);
+  min-width: 64px;
+}
+
+.schedule__texto {
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+}
+
+.map-placeholder {
+  max-width: 800px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 7;
+  background-color: var(--fundo-cartao);
+  border: 1px dashed rgba(95, 158, 160, 0.4);
+  border-radius: var(--raio);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--tinta-suave);
+  font-size: 0.85rem;
+  padding: 1.5rem;
+}
+
+/* ---------- 17. Lista de presentes ---------- */
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+  margin-bottom: 4rem;
+}
+
+.gift-card {
+  background-color: var(--fundo-cartao);
+  border: 1px solid rgba(95, 158, 160, 0.18);
+  border-radius: var(--raio);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.gift-card__imagem {
+  aspect-ratio: 4 / 3;
+  background-color: rgba(255, 127, 80, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rosa-coral);
+}
+
+.gift-card__imagem svg {
+  width: 42px;
+  height: 42px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.3;
+}
+
+.gift-card__corpo {
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex-grow: 1;
+}
+
+.gift-card__nome {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  color: var(--verde-esmeralda);
+}
+
+.gift-card__preco {
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+  flex-grow: 1;
+}
+
+.gift-card__botao {
+  margin-top: 0.6rem;
+  text-align: center;
+  padding: 0.65rem;
+  border: 1px solid var(--laranja-tangerina);
+  color: var(--laranja-tangerina);
+  border-radius: var(--raio);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background-color var(--transicao-rapida), color var(--transicao-rapida);
+}
+
+.gift-card__botao:hover {
+  background-color: var(--laranja-tangerina);
+  color: var(--branco);
+}
+
+.pix-box {
+  max-width: 560px;
+  margin: 0 auto;
+  background-color: var(--rosa-orquidea);
+  color: var(--branco-limpo);
+  border-radius: var(--raio);
+  padding: clamp(1.6rem, 4vw, 2.6rem);
+  text-align: center;
+}
+
+.pix-box__titulo {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-size: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.pix-box__texto {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-bottom: 1.4rem;
+}
+
+.pix-box__chave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--raio);
+  padding: 0.8rem 1.1rem;
+}
+
+.pix-box__chave code {
+  font-family: var(--fonte-texto);
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+}
+
+.pix-box__copiar {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  background-color: var(--branco-limpo);
+  color: var(--rosa-orquidea);
+  border-radius: var(--raio);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: opacity var(--transicao-rapida);
+}
+
+.pix-box__copiar:hover {
+  opacity: 0.85;
+}
+
+/* ---------- 18. Nossa história: linha do tempo ---------- */
+.timeline {
+  max-width: 780px;
+  margin: 0 auto;
+  position: relative;
+  padding-left: 2.2rem;
+  border-left: 1px solid rgba(95, 158, 160, 0.3);
+}
+
+.timeline__item {
+  position: relative;
+  padding-bottom: 3rem;
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: -2.44rem;
+  top: 0.3rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--laranja-tangerina);
+}
+
+.timeline__numero {
+  font-family: var(--fonte-titulo);
+  font-size: 0.85rem;
+  color: var(--azul-petroleo);
+  letter-spacing: 0.1em;
+}
+
+.timeline__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  color: var(--verde-esmeralda);
+  margin: 0.3rem 0 0.6rem;
+}
+
+.timeline__texto {
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+  max-width: 56ch;
+}
+
+/* ---------- 19. Mensagem final da contagem regressiva ---------- */
+.countdown__fim {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-size: 1.4rem;
+}
+
+/* ---------- 20. Responsivo: páginas internas ---------- */
+@media (max-width: 860px) {
+  .info-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .gift-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .gift-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pix-box__chave {
+    flex-direction: column;
+  }
+
+  .timeline {
+    padding-left: 1.6rem;
+  }
+}

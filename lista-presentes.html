@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Presentes | Thales &amp; Michelle</title>
+  <meta name="description" content="Lista de presentes do casamento de Thales e Michelle." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para a lista de presentes</a>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="index.html" class="brand" aria-label="Thales e Michelle — início">
+        <span class="brand__monogram">T<span class="brand__amp">&amp;</span>M</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a href="nossa-historia.html">Nossa história</a></li>
+          <li><a href="local-horario.html">Local &amp; horário</a></li>
+          <li><a href="lista-presentes.html" aria-current="page">Lista de presentes</a></li>
+          <li><a href="confirmar-presenca.html" class="nav__cta">Confirmar presença</a></li>
+        </ul>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===================== CABEÇALHO DA PÁGINA ===================== -->
+    <section class="page-hero">
+      <div class="page-hero__ornament" aria-hidden="true">
+        <svg viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <g id="halfLaurelPresentes">
+              <path class="ornament__stem" d="M60,60 C48,46 34,42 24,28 C18,20 16,10 18,2" stroke-linecap="round" />
+              <g class="ornament__leaf" transform="translate(46,50)"><path d="M0,0 C6,-8 16,-8 20,0 C16,8 6,8 0,0 Z" /></g>
+              <g class="ornament__leaf" transform="translate(34,38)"><path d="M0,0 C6,-8 16,-8 20,0 C16,8 6,8 0,0 Z" /></g>
+              <g class="ornament__leaf" transform="translate(24,24)"><path d="M0,0 C6,-8 16,-8 20,0 C16,8 6,8 0,0 Z" /></g>
+              <g class="ornament__leaf ornament__leaf--sm" transform="translate(17,10)"><path d="M0,0 C5,-6 12,-6 16,0 C12,6 5,6 0,0 Z" /></g>
+            </g>
+          </defs>
+          <use href="#halfLaurelPresentes" />
+          <use href="#halfLaurelPresentes" transform="scale(-1,1) translate(-120,0)" />
+        </svg>
+      </div>
+
+      <p class="page-hero__eyebrow reveal">Com carinho</p>
+      <h1 class="page-hero__title reveal">Lista de Presentes</h1>
+      <p class="page-hero__text reveal">
+        Sua presença já é o nosso maior presente. Mas se quiser nos ajudar a começar
+        essa nova fase, deixamos aqui algumas sugestões.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section__title reveal">Sugestões de presente</h2>
+
+      <!--
+        TODO(Thales): substitua os cartões abaixo pelos itens reais
+        (nome, preço/faixa de valor e link de compra ou reserva).
+        Repita o bloco .gift-card para cada novo item.
+      -->
+      <div class="gift-grid">
+        <div class="gift-card reveal">
+          <div class="gift-card__imagem" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="12" width="24" height="7" rx="1" />
+              <rect x="6" y="19" width="20" height="10" rx="1" />
+              <path d="M16 12 V29 M16 12 C13 12 10.5 10 11 7.5 C11.4 5.7 13.2 5 14.4 6 C15.6 7 16 9.5 16 12 Z M16 12 C19 12 21.5 10 21 7.5 C20.6 5.7 18.8 5 17.6 6 C16.4 7 16 9.5 16 12 Z" />
+            </svg>
+          </div>
+          <div class="gift-card__corpo">
+            <h3 class="gift-card__nome">Nome do item</h3>
+            <p class="gift-card__preco">R$ 250,00</p>
+            <a href="#" class="gift-card__botao">Escolher presente</a>
+          </div>
+        </div>
+
+        <div class="gift-card reveal">
+          <div class="gift-card__imagem" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="12" width="24" height="7" rx="1" />
+              <rect x="6" y="19" width="20" height="10" rx="1" />
+              <path d="M16 12 V29 M16 12 C13 12 10.5 10 11 7.5 C11.4 5.7 13.2 5 14.4 6 C15.6 7 16 9.5 16 12 Z M16 12 C19 12 21.5 10 21 7.5 C20.6 5.7 18.8 5 17.6 6 C16.4 7 16 9.5 16 12 Z" />
+            </svg>
+          </div>
+          <div class="gift-card__corpo">
+            <h3 class="gift-card__nome">Nome do item</h3>
+            <p class="gift-card__preco">R$ 000,00</p>
+            <a href="#" class="gift-card__botao">Escolher presente</a>
+          </div>
+        </div>
+
+        <div class="gift-card reveal">
+          <div class="gift-card__imagem" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="12" width="24" height="7" rx="1" />
+              <rect x="6" y="19" width="20" height="10" rx="1" />
+              <path d="M16 12 V29 M16 12 C13 12 10.5 10 11 7.5 C11.4 5.7 13.2 5 14.4 6 C15.6 7 16 9.5 16 12 Z M16 12 C19 12 21.5 10 21 7.5 C20.6 5.7 18.8 5 17.6 6 C16.4 7 16 9.5 16 12 Z" />
+            </svg>
+          </div>
+          <div class="gift-card__corpo">
+            <h3 class="gift-card__nome">Nome do item</h3>
+            <p class="gift-card__preco">R$ 000,00</p>
+            <a href="#" class="gift-card__botao">Escolher presente</a>
+          </div>
+        </div>
+
+        <div class="gift-card reveal">
+          <div class="gift-card__imagem" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="12" width="24" height="7" rx="1" />
+              <rect x="6" y="19" width="20" height="10" rx="1" />
+              <path d="M16 12 V29 M16 12 C13 12 10.5 10 11 7.5 C11.4 5.7 13.2 5 14.4 6 C15.6 7 16 9.5 16 12 Z M16 12 C19 12 21.5 10 21 7.5 C20.6 5.7 18.8 5 17.6 6 C16.4 7 16 9.5 16 12 Z" />
+            </svg>
+          </div>
+          <div class="gift-card__corpo">
+            <h3 class="gift-card__nome">Nome do item</h3>
+            <p class="gift-card__preco">R$ 000,00</p>
+            <a href="#" class="gift-card__botao">Escolher presente</a>
+          </div>
+        </div>
+
+        <div class="gift-card reveal">
+          <div class="gift-card__imagem" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="12" width="24" height="7" rx="1" />
+              <rect x="6" y="19" width="20" height="10" rx="1" />
+              <path d="M16 12 V29 M16 12 C13 12 10.5 10 11 7.5 C11.4 5.7 13.2 5 14.4 6 C15.6 7 16 9.5 16 12 Z M16 12 C19 12 21.5 10 21 7.5 C20.6 5.7 18.8 5 17.6 6 C16.4 7 16 9.5 16 12 Z" />
+            </svg>
+          </div>
+          <div class="gift-card__corpo">
+            <h3 class="gift-card__nome">Nome do item</h3>
+            <p class="gift-card__preco">R$ 000,00</p>
+            <a href="#" class="gift-card__botao">Escolher presente</a>
+          </div>
+        </div>
+
+        <div class="gift-card reveal">
+          <div class="gift-card__imagem" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="12" width="24" height="7" rx="1" />
+              <rect x="6" y="19" width="20" height="10" rx="1" />
+              <path d="M16 12 V29 M16 12 C13 12 10.5 10 11 7.5 C11.4 5.7 13.2 5 14.4 6 C15.6 7 16 9.5 16 12 Z M16 12 C19 12 21.5 10 21 7.5 C20.6 5.7 18.8 5 17.6 6 C16.4 7 16 9.5 16 12 Z" />
+            </svg>
+          </div>
+          <div class="gift-card__corpo">
+            <h3 class="gift-card__nome">Nome do item</h3>
+            <p class="gift-card__preco">R$ 000,00</p>
+            <a href="#" class="gift-card__botao">Escolher presente</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== CHAVE PIX (opcional) ===================== -->
+      <!-- TODO(Thales): remova esta seção se não quiser receber cota de lua de mel -->
+      <div class="pix-box reveal">
+        <p class="pix-box__titulo">Prefere contribuir de outra forma?</p>
+        <p class="pix-box__texto">
+          Você também pode nos ajudar com uma cota para a lua de mel via PIX.
+        </p>
+        <div class="pix-box__chave">
+          <code id="pixKey">chave-pix-exemplo@email.com</code>
+          <button type="button" class="pix-box__copiar" id="copyPixButton">Copiar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="footer">
+    <span class="footer__monogram">T &amp; M</span>
+    <p class="footer__tagline">Feito com carinho para o nosso grande dia</p>
+    <p class="footer__copy">&copy; <span id="footerYear"></span> Thales &amp; Michelle</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

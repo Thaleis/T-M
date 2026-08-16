@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirmar Presença | Thales &amp; Michelle</title>
+  <meta name="description" content="Confirme sua presença no casamento de Thales e Michelle." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o formulário</a>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="index.html" class="brand" aria-label="Thales e Michelle — início">
+        <span class="brand__monogram">T<span class="brand__amp">&amp;</span>M</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a href="nossa-historia.html">Nossa história</a></li>
+          <li><a href="local-horario.html">Local &amp; horário</a></li>
+          <li><a href="lista-presentes.html">Lista de presentes</a></li>
+          <li><a href="confirmar-presenca.html" class="nav__cta" aria-current="page">Confirmar presença</a></li>
+        </ul>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===================== CABEÇALHO DA PÁGINA ===================== -->
+    <section class="page-hero">
+      <div class="page-hero__ornament" aria-hidden="true">
+        <svg viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <g id="halfLaurelRsvp">
+              <path class="ornament__stem" d="M60,60 C48,46 34,42 24,28 C18,20 16,10 18,2" stroke-linecap="round" />
+              <g class="ornament__leaf" transform="translate(46,50)"><path d="M0,0 C6,-8 16,-8 20,0 C16,8 6,8 0,0 Z" /></g>
+              <g class="ornament__leaf" transform="translate(34,38)"><path d="M0,0 C6,-8 16,-8 20,0 C16,8 6,8 0,0 Z" /></g>
+              <g class="ornament__leaf" transform="translate(24,24)"><path d="M0,0 C6,-8 16,-8 20,0 C16,8 6,8 0,0 Z" /></g>
+              <g class="ornament__leaf ornament__leaf--sm" transform="translate(17,10)"><path d="M0,0 C5,-6 12,-6 16,0 C12,6 5,6 0,0 Z" /></g>
+            </g>
+          </defs>
+          <use href="#halfLaurelRsvp" />
+          <use href="#halfLaurelRsvp" transform="scale(-1,1) translate(-120,0)" />
+        </svg>
+      </div>
+
+      <p class="page-hero__eyebrow reveal">Estamos ansiosos</p>
+      <h1 class="page-hero__title reveal">Confirmar Presença</h1>
+      <!-- TODO(Thales): ajuste o prazo real para a confirmação -->
+      <p class="page-hero__text reveal">
+        Preencha o formulário abaixo até 25/06/2027 para nos ajudar na organização da festa.
+        Qualquer dúvida, é só chamar a gente.
+      </p>
+    </section>
+
+    <!-- ===================== FORMULÁRIO ===================== -->
+    <section class="section">
+      <!--
+        TODO(Thales): este formulário ainda não envia dados para lugar nenhum.
+        Antes de publicar, integre com um serviço (Formspree, Google Forms,
+        EmailJS, planilha própria etc.) — o comportamento atual só mostra
+        uma mensagem de confirmação na tela (ver script.js).
+      -->
+      <form class="rsvp reveal" id="rsvpForm">
+        <div class="rsvp__field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" required />
+        </div>
+
+        <div class="rsvp__field">
+          <label for="tel">Telefone</label>
+          <input type="tel" id="telefone" name="telefone" autocomplete="telefone" required />
+        </div>
+
+        <div class="rsvp__field">
+          <span id="comparecerLabel">Você poderá comparecer?</span>
+          <div class="rsvp__radios" role="radiogroup" aria-labelledby="comparecerLabel">
+            <label><input type="radio" name="comparecer" value="sim" required /> Sim</label>
+            <label><input type="radio" name="comparecer" value="nao" /> Não</label>
+          </div>
+        </div>
+
+        <div class="rsvp__field" id="campoAcompanhantes" hidden>
+          <label for="acompanhantes">Número de acompanhantes</label>
+          <input type="number" id="acompanhantes" name="acompanhantes" min="0" value="0" />
+        </div>
+
+        <div class="rsvp__field">
+          <label for="restricao">Alguma restrição alimentar?</label>
+          <textarea id="restricao" name="restricao" rows="2"></textarea>
+          <p class="rsvp__hint">Opcional</p>
+        </div>
+
+        <div class="rsvp__field">
+          <label for="mensagem">Deixe uma mensagem para os noivos</label>
+          <textarea id="mensagem" name="mensagem" rows="3"></textarea>
+          <p class="rsvp__hint">Opcional</p>
+        </div>
+
+        <button type="submit" class="rsvp__submit">Confirmar presença</button>
+      </form>
+
+      <div class="rsvp__sucesso" id="rsvpMensagem" tabindex="-1" hidden>
+        <h3>Presença confirmada!</h3>
+        <p>Muito obrigado por confirmar — mal podemos esperar para celebrar com você.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="footer">
+    <span class="footer__monogram">T &amp; M</span>
+    <p class="footer__tagline">Feito com carinho para o nosso grande dia</p>
+    <p class="footer__copy">&copy; <span id="footerYear"></span> Thales &amp; Michelle</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

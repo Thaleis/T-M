@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local &amp; Horário | Thales &amp; Michelle</title>
+  <meta name="description" content="Endereço, horários e como chegar no casamento de Thales e Michelle." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para as informações</a>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="index.html" class="brand" aria-label="Thales e Michelle — início">
+        <span class="brand__monogram">T<span class="brand__amp">&amp;</span>M</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a href="nossa-historia.html">Nossa história</a></li>
+          <li><a href="local-horario.html" aria-current="page">Local &amp; horário</a></li>
+          <li><a href="lista-presentes.html">Lista de presentes</a></li>
+          <li><a href="confirmar-presenca.html" class="nav__cta">Confirmar presença</a></li>
+        </ul>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===================== CABEÇALHO DA PÁGINA ===================== -->
+    <section class="page-hero">
+      <div class="page-hero__ornament" aria-hidden="true">
+        <svg viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <g id="halfLaurelLocal">
+              <path class="ornament__stem" d="M60,60 C48,46 34,42 24,28 C18,20 16,10 18,2" stroke-linecap="round" />
+              <g class="ornament__leaf" transform="translate(46,50)"><path d="M0,0 C6,-8 16,-8 20,0 C16,8 6,8 0,0 Z" /></g>
+              <g class="ornament__leaf" transform="translate(34,38)"><path d="M0,0 C6,-8 16,-8 20,0 C16,8 6,8 0,0 Z" /></g>
+              <g class="ornament__leaf" transform="translate(24,24)"><path d="M0,0 C6,-8 16,-8 20,0 C16,8 6,8 0,0 Z" /></g>
+              <g class="ornament__leaf ornament__leaf--sm" transform="translate(17,10)"><path d="M0,0 C5,-6 12,-6 16,0 C12,6 5,6 0,0 Z" /></g>
+            </g>
+          </defs>
+          <use href="#halfLaurelLocal" />
+          <use href="#halfLaurelLocal" transform="scale(-1,1) translate(-120,0)" />
+        </svg>
+      </div>
+
+      <p class="page-hero__eyebrow reveal">Onde e quando</p>
+      <h1 class="page-hero__title reveal">Local &amp; Horário</h1>
+      <p class="page-hero__text reveal">
+        Guarde a data e o endereço — vai ser um dia inesquecível.
+      </p>
+    </section>
+
+    <section class="section">
+      <!-- ===================== ENDEREÇOS ===================== -->
+      <h2 class="section__title reveal">Endereços</h2>
+      <div class="info-cards">
+        <!-- TODO(Thales): preencha com os dados reais da cerimônia -->
+        <div class="info-card reveal">
+          <p class="info-card__label">Cerimônia e Recepção</p>
+          <h3 class="info-card__title">Lea Cardoso Espaço Gourmet</h3>
+          <p class="info-card__linha">Av. das Figueiras, 6326, Aquarela das Artes — Sinop, MT</p>
+          <p class="info-card__linha">16h00</p>
+        </div>
+
+  
+
+      <!-- ===================== PROGRAMAÇÃO ===================== -->
+      <h2 class="section__title reveal">Programação do dia</h2>
+      <div class="schedule">
+        <!-- TODO(Thales): ajuste os horários reais -->
+        <div class="schedule__item reveal">
+          <span class="schedule__hora">16h00</span>
+          <span class="schedule__texto">Cerimônia</span>
+        </div>
+        <div class="schedule__item reveal">
+          <span class="schedule__hora">17h30</span>
+          <span class="schedule__texto">Recepção dos convidados</span>
+        </div>
+        <div class="schedule__item reveal">
+          <span class="schedule__hora">19h00</span>
+          <span class="schedule__texto">Jantar</span>
+        </div>
+        <div class="schedule__item reveal">
+          <span class="schedule__hora">20h00</span>
+          <span class="schedule__texto">Festa</span>
+        </div>
+      </div>
+
+      <!-- ===================== MAPA ===================== -->
+      <h2 class="section__title reveal">Como chegar</h2>
+      <div class="map-placeholder reveal">
+        <iframe src="https://maps.app.goo.gl/wUiuDWY5SKLpef1g7" width="100%" height="100%" style="border:0;" loading="lazy"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="footer">
+    <span class="footer__monogram">T &amp; M</span>
+    <p class="footer__tagline">Feito com carinho para o nosso grande dia</p>
+    <p class="footer__copy">&copy; <span id="footerYear"></span> Thales &amp; Michelle</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

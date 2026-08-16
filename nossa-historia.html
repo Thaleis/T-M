@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nossa História | Thales &amp; Michelle</title>
+  <meta name="description" content="A história de Thales e Michelle até o casamento." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para a história</a>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="index.html" class="brand" aria-label="Thales e Michelle — início">
+        <span class="brand__monogram">T<span class="brand__amp">&amp;</span>M</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a href="nossa-historia.html" aria-current="page">Nossa história</a></li>
+          <li><a href="local-horario.html">Local &amp; horário</a></li>
+          <li><a href="lista-presentes.html">Lista de presentes</a></li>
+          <li><a href="confirmar-presenca.html" class="nav__cta">Confirmar presença</a></li>
+        </ul>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===================== CABEÇALHO DA PÁGINA ===================== -->
+    <section class="page-hero">
+      <div class="page-hero__ornament" aria-hidden="true">
+        <svg viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <g id="halfLaurelHistoria">
+              <path class="ornament__stem" d="M60,60 C48,46 34,42 24,28 C18,20 16,10 18,2" stroke-linecap="round" />
+              <g class="ornament__leaf" transform="translate(46,50)"><path d="M0,0 C6,-8 16,-8 20,0 C16,8 6,8 0,0 Z" /></g>
+              <g class="ornament__leaf" transform="translate(34,38)"><path d="M0,0 C6,-8 16,-8 20,0 C16,8 6,8 0,0 Z" /></g>
+              <g class="ornament__leaf" transform="translate(24,24)"><path d="M0,0 C6,-8 16,-8 20,0 C16,8 6,8 0,0 Z" /></g>
+              <g class="ornament__leaf ornament__leaf--sm" transform="translate(17,10)"><path d="M0,0 C5,-6 12,-6 16,0 C12,6 5,6 0,0 Z" /></g>
+            </g>
+          </defs>
+          <use href="#halfLaurelHistoria" />
+          <use href="#halfLaurelHistoria" transform="scale(-1,1) translate(-120,0)" />
+        </svg>
+      </div>
+
+      <p class="page-hero__eyebrow reveal">Como tudo começou</p>
+      <h1 class="page-hero__title reveal">Nossa História</h1>
+      <p class="page-hero__text reveal">
+        Um resumo (bem resumido) do caminho até aqui.
+      </p>
+    </section>
+
+    <!-- ===================== LINHA DO TEMPO ===================== -->
+    <!-- TODO(Thales): troque os textos abaixo pela história de vocês -->
+    <section class="section">
+      <div class="timeline">
+        <div class="timeline__item reveal">
+          <span class="timeline__numero">01 · Ano</span>
+          <h3 class="timeline__titulo">Como nos conhecemos</h3>
+          <p class="timeline__texto">
+            Texto de exemplo contando como Thales e Michelle se conheceram.
+          </p>
+        </div>
+
+        <div class="timeline__item reveal">
+          <span class="timeline__numero">02 · Ano</span>
+          <h3 class="timeline__titulo">O primeiro encontro</h3>
+          <p class="timeline__texto">
+            Texto de exemplo contando como foi o primeiro encontro dos dois.
+          </p>
+        </div>
+
+        <div class="timeline__item reveal">
+          <span class="timeline__numero">03 · Ano</span>
+          <h3 class="timeline__titulo">Morando juntos</h3>
+          <p class="timeline__texto">
+            Texto de exemplo sobre um novo capítulo da relação.
+          </p>
+        </div>
+
+        <div class="timeline__item reveal">
+          <span class="timeline__numero">04 · Ano</span>
+          <h3 class="timeline__titulo">O pedido</h3>
+          <p class="timeline__texto">
+            Texto de exemplo contando como foi o momento do pedido de casamento.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="footer">
+    <span class="footer__monogram">T &amp; M</span>
+    <p class="footer__tagline">Feito com carinho para o nosso grande dia</p>
+    <p class="footer__copy">&copy; <span id="footerYear"></span> Thales &amp; Michelle</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
